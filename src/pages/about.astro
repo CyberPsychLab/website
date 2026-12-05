@@ -19,8 +19,7 @@ const site = await getSite();
       <aside class="aside">
         <h3>Lab at a glance</h3>
         <dl>
-          <div><dt>Principal Investigator</dt><dd>{site.piName}</dd></div>
-          <div><dt>Department</dt><dd>{site.department.replace(/^Department of /, "")}, {site.university}</dd></div>
+          <div><dt>Principal Investigator</dt><dd>{site.piName}<br>{site.piTitle}</dd></div>
           <div><dt>Contact</dt><dd><a href={`mailto:${site.piEmail}`} style="font-family:var(--mono)">{site.piEmail}</a></dd></div>
           <div><dt>Joining the lab</dt><dd>Interested in becoming a research assistant? See <a href="/join/">Join the Lab</a>.</dd></div>
         </dl>
