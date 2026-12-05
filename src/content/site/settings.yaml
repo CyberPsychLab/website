@@ -52,11 +52,5 @@ social:
     url: "https://www.instagram.com/cyberpsychlab/"
     image: "../../assets/instagram-avatar.png"
 
-copyright: "© {year} Columbia University"   # {year} is filled in automatically
-footerLegal:
-  - label: "Accessibility"
-    url: "https://accessibility.columbia.edu"
-  - label: "Nondiscrimination"
-    url: "https://universitypolicies.columbia.edu/content/notice-nondiscrimination"
-  - label: "Copyright"
-    url: "https://www.columbia.edu/content/copyright"
+copyright: "© {year} Usha Barahmand"   # {year} is filled in automatically
+footerLegal: []   # optional footer links; one "- label: … / url: …" pair per link
