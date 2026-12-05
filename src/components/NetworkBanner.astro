@@ -20,7 +20,7 @@
       return true;
     };
     const draw = () => {
-      const accent = getComputedStyle(document.documentElement).getPropertyValue("--cu-light").trim() || "#b9d9eb";
+      const accent = getComputedStyle(document.documentElement).getPropertyValue("--brand-light").trim() || "#f2c14e";
       ctx.clearRect(0, 0, W, H);
       if (!reduce) nodes.forEach((n) => { n.x += n.vx; n.y += n.vy; if (n.x < 0 || n.x > W) n.vx *= -1; if (n.y < 0 || n.y > H) n.vy *= -1; });
       ctx.strokeStyle = accent; ctx.fillStyle = accent;

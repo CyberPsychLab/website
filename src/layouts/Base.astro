@@ -10,7 +10,7 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const site = (await getEntry("site", "settings"))!.data;
-const fullTitle = title ? `${title} · ${site.labName}` : `${site.labName} · ${site.university}`;
+const fullTitle = title ? `${title} · ${site.labName}` : site.labName;
 const desc = description ?? `${site.slogan} ${site.intro}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
@@ -33,7 +33,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>{fullTitle}</title>
   <meta name="description" content={desc}>
-  <meta name="theme-color" content="#0b2a55">
+  <meta name="theme-color" content="#151c3f">
   <link rel="canonical" href={canonical}>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content={site.labName}>
@@ -48,9 +48,9 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="cubar"><div class="wrap">
-  <a href={site.universityUrl} target="_blank" rel="noopener">{site.university} in the City of New York</a>
-  <span>{site.department}</span>
+<div class="topbar"><div class="wrap">
+  <span>Directed by {site.piName}</span>
+  <span>{site.piTitle}</span>
 </div></div>
 
 <header class="mast"><div class="wrap">
@@ -60,7 +60,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
       <svg class="brain" viewBox="-5 4 140 108"><rect class="p1" x="24" y="18" width="10" height="10"/><rect class="p1" x="36" y="18" width="10" height="10"/><rect class="p1" x="48" y="18" width="10" height="10"/><rect class="p2" x="60" y="18" width="10" height="10"/><rect class="p1" x="96" y="18" width="10" height="10"/><rect class="p1" x="12" y="30" width="10" height="10"/><rect class="p2" x="24" y="30" width="10" height="10"/><rect class="p1" x="36" y="30" width="10" height="10"/><rect class="p1" x="48" y="30" width="10" height="10"/><rect class="p1" x="60" y="30" width="10" height="10"/><rect class="p1" x="96" y="30" width="10" height="10"/><rect class="p1" x="108" y="30" width="10" height="10"/><rect class="p1" x="0" y="42" width="10" height="10"/><rect class="p1" x="12" y="42" width="10" height="10"/><rect class="p1" x="24" y="42" width="10" height="10"/><rect class="p1" x="36" y="42" width="10" height="10"/><rect class="p2" x="48" y="42" width="10" height="10"/><rect class="p1" x="84" y="42" width="10" height="10"/><rect class="p1" x="96" y="42" width="10" height="10"/><rect class="p2" x="108" y="42" width="10" height="10"/><rect class="p1" x="120" y="42" width="10" height="10"/><rect class="p1" x="0" y="54" width="10" height="10"/><rect class="p2" x="12" y="54" width="10" height="10"/><rect class="p1" x="24" y="54" width="10" height="10"/><rect class="p1" x="36" y="54" width="10" height="10"/><rect class="p2" x="72" y="54" width="10" height="10"/><rect class="p1" x="84" y="54" width="10" height="10"/><rect class="p1" x="96" y="54" width="10" height="10"/><rect class="p1" x="108" y="54" width="10" height="10"/><rect class="p1" x="120" y="54" width="10" height="10"/><rect class="p1" x="12" y="66" width="10" height="10"/><rect class="p1" x="24" y="66" width="10" height="10"/><rect class="p2" x="36" y="66" width="10" height="10"/><rect class="p1" x="72" y="66" width="10" height="10"/><rect class="p1" x="84" y="66" width="10" height="10"/><rect class="p2" x="96" y="66" width="10" height="10"/><rect class="p1" x="108" y="66" width="10" height="10"/><rect class="p1" x="24" y="78" width="10" height="10"/><rect class="p2" x="60" y="78" width="10" height="10"/><rect class="p1" x="72" y="78" width="10" height="10"/><rect class="p1" x="84" y="78" width="10" height="10"/><rect class="p1" x="96" y="78" width="10" height="10"/><rect class="p1" x="84" y="90" width="10" height="10"/></svg>
       <span class="w-psych">psych</span>
     </span>
-    <span class="subline" aria-hidden="true"><i class="sq1"></i>Lab · {site.university}<i class="sq2"></i></span>
+    <span class="subline" aria-hidden="true"><i class="sq1"></i>{site.tagline}<i class="sq2"></i></span>
   </a>
   <nav aria-label="Main"><ul>
     {nav.map(([href, label]) => (
@@ -77,7 +77,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   <div class="wrap">
     <div>
       <h4>{site.labName}</h4>
-      <p>{site.department}, {site.university}</p>
+      <p>{site.footerTagline}</p>
     </div>
     {site.social.length > 0 && (
       <div>
@@ -97,6 +97,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     <span>{site.copyright.replace("{year}", String(year))}</span>
     {site.footerLegal.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
   </div></div>
+  {site.affiliationNote && <div class="legal note"><div class="wrap"><p>{site.affiliationNote}</p></div></div>}
 </footer>
 </body>
 </html>

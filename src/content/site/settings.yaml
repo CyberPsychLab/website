@@ -2,9 +2,10 @@
 # Text in quotes can be changed freely. Keep the field names (before the colon) as they are.
 
 labName: "CyberPsych Lab"
-university: "Columbia University"
-universityUrl: "https://www.columbia.edu/"
-department: "Department of Psychology"
+tagline: "Lab · Directed by Columbia University faculty"   # small line under the logo
+footerTagline: "Clinical psychology & personality research · New York City"
+# Small print at the bottom of every page. Keep it while the PI's university title appears on the site.
+affiliationNote: "The CyberPsych Lab is an independent research group. Dr. Barahmand's Columbia University title is given for identification only and does not imply University sponsorship or endorsement."
 
 # Home page banner
 slogan: "From the screen to the self."
@@ -14,16 +15,18 @@ homeProjectCount: 3   # how many projects to show on the home page
 
 # Contacts (used on the About and Join pages)
 piName: "Dr. Usha Barahmand"
+piTitle: "Lecturer, Department of Psychology, Columbia University"   # top bar, home page, About page
 piEmail: "ub2142@columbia.edu"
 labManagerName: "Albaraa Gebril"
 labManagerEmail: "amg2451@columbia.edu"
 applicationSubject: "CyberPsych Lab RA Application – Your Name"
+joinIntro: "Work alongside Columbia University faculty and students on publishable research in clinical psychology and personality."
 
 # About page paragraphs (each "- " line is one paragraph)
 about:
-  - "The CyberPsych Lab, led by Dr. Usha Barahmand in Columbia's Department of Psychology, works on projects in clinical psychology and personality. Technology supports every stage of how we run our research."
+  - "The CyberPsych Lab is a New York research group directed by Dr. Usha Barahmand, Lecturer in the Department of Psychology at Columbia University. We study clinical psychology and personality, and technology supports every stage of how we run our research."
   - "Our current work is organized into research groups covering topics such as borderline personality disorder, trauma, ADHD, autistic traits, and matrescence. See Current Projects for the full list."
-  - "Research assistants collaborate on data collection, gain experience working with databases and running the appropriate statistical analyses, and help write papers for publication."
+  - "Many of our research assistants are Columbia undergraduates. They collaborate on data collection, gain experience working with databases and running the appropriate statistical analyses, and help write papers for publication."
 
 recentlyCompleted:
   - "Obsessive-compulsive and related disorders"

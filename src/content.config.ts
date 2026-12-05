@@ -38,13 +38,20 @@ const site = defineCollection({
   schema: ({ image }) =>
     z.object({
       labName: z.string(),
-      university: z.string(),
-      universityUrl: url,
-      department: z.string(),
+      /** Short line under the logo, e.g. "Lab · New York City". */
+      tagline: z.string(),
+      /** One line under the lab name in the footer. */
+      footerTagline: z.string(),
+      /** Small print at the bottom of every page, e.g. how the director's title is used. Optional. */
+      affiliationNote: opt(z.string()),
       slogan: z.string(),
       headline: z.string(),
       intro: z.string(),
       piName: z.string(),
+      /** The PI's title, shown in the top bar, on the home page and on the About page. */
+      piTitle: z.string(),
+      /** Opening sentence of the Join the Lab page. */
+      joinIntro: z.string(),
       piEmail: z.string().email(),
       labManagerName: z.string(),
       labManagerEmail: z.string().email(),
