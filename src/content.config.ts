@@ -10,6 +10,7 @@
 import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { DOI_PATTERN, bareDoi as toBareDoi } from "./lib/doi";
 
 const url = z.string().url();
 /** Optional field that also treats a blank value ("") as "not set", so editors can leave template lines empty. */
@@ -22,6 +23,12 @@ const doi = z
   .trim()
   .regex(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)?10\.\d{4,9}\/\S+$/i)
   .transform((v) => "https://doi.org/" + v.replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i, ""));
+/** A DOI on its own (publications' `doi:` field), written any of the ways above and stored bare as 10.x/… */
+const bareDoi = z
+  .string()
+  .trim()
+  .regex(DOI_PATTERN)
+  .transform((v) => toBareDoi(v)!);
 /** A web address, a DOI, an email link (mailto:), or a file in /public (starting with "/"). */
 const link = z.union([doi, url, z.string().regex(/^mailto:\S+@\S+$/), z.string().regex(/^\/\S+$/)]);
 
@@ -102,11 +109,20 @@ const publications = defineCollection({
   schema: z.object({
     title: z.string(),
     year: z.number().int().min(1990).max(2100),
+    /** Publication date for sorting, newest first: "2026-07-27", or "2026-07" / "2026" if that's all that's known. */
+    date: opt(z.preprocess(
+      (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : typeof v === "number" ? String(v) : v),
+      z.string().trim().regex(/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/,
+      'Write the date as "YYYY-MM-DD", "YYYY-MM", or "YYYY".'))),
     authors: z.string(),
     venue: z.string(),
     status: z.enum(["current", "past"]),
     link: opt(link),
     pdf: opt(link),
+    /** Shown under the venue as a clickable "DOI: 10.…". */
+    doi: opt(bareDoi),
+    /** Where the DOI points, if not https://doi.org/<doi> (e.g. the journal's page while a DOI isn't registered yet). */
+    doiUrl: opt(url),
     draft: z.boolean().default(false),
   }),
 });

@@ -108,11 +108,19 @@ or accept the crop. Under **1000 px wide** is flagged as too small to read.
 **120 words** (3–5 sentences is the goal, so cards stay similar) and leadership bios over **350 words**
 are flagged.
 
-**D2: DOI not written as a link.** Write DOIs as `https://doi.org/10.…`. The site already turns
-`10.…` or `doi:10.…` into the right link, so this is only about keeping files consistent.
+**D2: DOI not written the usual way.** In `link:`, write DOIs as `https://doi.org/10.…`; in `doi:`,
+write the DOI by itself, `10.…`. The site understands the other forms too, so this is only about
+keeping files consistent.
+
+**D3: DOI fields.** `doi:` must be a DOI (it starts with `10.`); anything else is an error.
+`doiUrl:` (where the DOI links, if not `https://doi.org/…`) does nothing without `doi:`, so it is
+flagged on its own.
 
 **Y1: Date far in the future.** A publication `year` or poster `sortDate` more than a year ahead is
 usually a typo.
+
+**Y2: Publication date in a different year.** A publication's `date:` should fall in its `year:`.
+Publications are listed newest first by `year`, then `date`.
 
 ---
 

@@ -11,10 +11,18 @@ export async function getProjects() {
     .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 }
 
-/** Publications, without drafts, newest first. */
+/**
+ * Publications, without drafts, newest first: by year, then by `date`. Within a year, entries
+ * without a date (e.g. under review) come first, then the most recent date; a date that is only a
+ * year or a month sorts after full dates in that year or month. Ties go by title.
+ */
 export async function getPublications() {
   return (await getCollection("publications", (e) => !e.data.draft))
-    .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
+    .sort((a, b) =>
+      b.data.year - a.data.year ||
+      Number(!!a.data.date) - Number(!!b.data.date) ||
+      (b.data.date ?? "").localeCompare(a.data.date ?? "") ||
+      a.data.title.localeCompare(b.data.title));
 }
 
 /** Posters, without drafts, newest first (by sortDate, else file name). */

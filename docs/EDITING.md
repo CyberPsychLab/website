@@ -72,5 +72,8 @@ Don't worry about memorizing these. The **Lint content** check tells you exactly
 - **Bios** go below the second `---` line. Leave a blank line between paragraphs. RA bios: 3–5 sentences.
 - **No HTML.** Use Markdown: `**bold**`, `*italic*`, `[link text](https://…)`.
 - **Survey links:** in Google Forms use **Send** → link icon, not the address of the page where you edit the form.
-- **DOIs:** write them as `https://doi.org/10.…`.
+- **Publication order:** newest first, by `year` and then `date:` (like `date: "2026-07-27"`). Papers
+  without a date (e.g. under review) are listed first in their year.
+- **DOIs:** put the DOI by itself in `doi:`, like `doi: "10.1016/j.jad.2025.120400"`. The site shows it
+  as a clickable link. If the DOI doesn't work yet, add `doiUrl:` with the journal's page for the article.
 - **Only publish** emails, LinkedIn profiles, and photos that the person agreed to share.

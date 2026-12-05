@@ -323,10 +323,21 @@ for (const [id, e] of entries.publications) {
   checkLocalLink(e, "link", `${PUBLIC_FILES}/papers`, id);
   if (Number.isInteger(year) && year > NOW.getFullYear() + 1)
     warn("Y1", e.path, `year: ${year} is more than a year away. Is that a typo?`, "year");
+  const pubDate = e.data.date instanceof Date ? e.data.date.toISOString().slice(0, 10) : String(e.data.date ?? "").trim();
+  if (pubDate && Number.isInteger(year) && !pubDate.startsWith(String(year)))
+    warn("Y2", e.path, `date: ${pubDate} is not in year: ${year}. The year decides where the paper is listed.`, "date");
   const rawLink = typeof e.data.link === "string" ? e.data.link.trim() : "";
   const doi = DOI_LOOSE.exec(rawLink);
   if (doi && rawLink !== `https://doi.org/${doi[1]}`)
     warn("D2", e.path, `Write DOIs as a full link: link: "https://doi.org/${doi[1]}"`, "link");
+  const rawDoi = typeof e.data.doi === "string" ? e.data.doi.trim() : "";
+  const bare = DOI_LOOSE.exec(rawDoi);
+  if (rawDoi && !bare)
+    error("D3", e.path, `doi: "${rawDoi}" isn't a DOI. Write it as 10.xxxx/…, e.g. doi: "10.1016/j.jad.2025.120400".`, "doi");
+  else if (bare && rawDoi !== bare[1])
+    warn("D2", e.path, `Write the DOI by itself, without https://doi.org/: doi: "${bare[1]}"`, "doi");
+  if (e.data.doiUrl && !rawDoi)
+    warn("D3", e.path, `doiUrl: only takes effect together with doi:. Add the DOI, or delete the doiUrl line.`, "doiUrl");
   checkMarkup(e);
   const t = String(e.data.title ?? "").toLowerCase().trim();
   if (t && e.data.draft !== true) {
@@ -427,6 +438,15 @@ async function checkLinks() {
         if (LINK_SKIP_HOSTS.test(host) || flaggedUrls.has(m[0])) continue;
         if (!uses.has(m[0])) uses.set(m[0], []);
         uses.get(m[0]).push({ entry: e, line: lineAt(e.text, m.index) });
+      }
+      // A bare `doi:` with no `doiUrl:` links to https://doi.org/<doi>, which isn't in the text: check it too.
+      const bareDoi = typeof e.data.doi === "string" ? DOI_LOOSE.exec(e.data.doi.trim())?.[1] : undefined;
+      if (bareDoi && !e.data.doiUrl) {
+        const u = `https://doi.org/${bareDoi}`;
+        if (!flaggedUrls.has(u) && !(e.data.doi.trim() === u)) {
+          if (!uses.has(u)) uses.set(u, []);
+          uses.get(u).push({ entry: e, line: lineOf(e.text, "doi") });
+        }
       }
     }
   const check = async (url) => {

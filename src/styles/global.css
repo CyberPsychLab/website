@@ -90,6 +90,7 @@ h2.sec a{font:600 14px var(--body);text-decoration:none}
 .pub h3{font-size:20px}
 .pub .auth{color:var(--muted);font-size:15px}
 .pub .venue{font-style:italic;font-size:15px}
+.pub .doi{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 .pub .links{display:flex;gap:14px;font-size:14px;font-weight:600;margin-top:6px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .filters button{font:600 14px var(--body);padding:7px 14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
