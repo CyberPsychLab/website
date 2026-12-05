@@ -58,7 +58,9 @@ allowed values) is in `src/content.config.ts`, which is the source of truth when
   pastes formatted text containing HTML, convert it to Markdown.
 - **Survey links** must be the participant link (`forms.gle/…` or `…/forms/d/e/…/viewform`), never a
   Google Forms `/edit` link (rule U1).
-- **DOIs** go in `link:` as `https://doi.org/10.…`.
+- **DOIs** go in `doi:` by themselves (`doi: "10.…"`); the site shows them as a clickable "DOI: 10.…".
+  If the DOI isn't registered yet (doi.org says not found), add `doiUrl:` with the journal's article page.
+  Older entries that have the DOI as `link: "https://doi.org/10.…"` still show it.
 - After `npm run check`, also run `npm run lint:links` and fix or mention any broken links in files
   you touched. The PR gets a "Content check" comment listing warnings; address each one (fix it or
   explain in the PR) instead of leaving it for the reviewer.
